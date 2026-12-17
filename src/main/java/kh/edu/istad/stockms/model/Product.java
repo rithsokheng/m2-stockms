@@ -13,7 +13,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "m2_products")
+@Table(name = "products")
 
 public class Product {
 
