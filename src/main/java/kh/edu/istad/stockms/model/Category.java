@@ -11,7 +11,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "m2_categories")
+@Table(name = "categories")
 
 public class Category {
     @Id
@@ -19,6 +19,11 @@ public class Category {
     private Integer id;
     private String name;
     private String icon;
+
+    @ManyToOne
+    @JoinColumn(name = "parent_id")
+    private Category parentCategory;
+
 
     @OneToMany(mappedBy = "category")
     private List<Product> products;

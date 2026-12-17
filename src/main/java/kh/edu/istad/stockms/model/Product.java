@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 
 @Getter
@@ -33,8 +34,19 @@ public class Product {
     private Integer quantity;
 
     @Column(nullable = false)
-    private Boolean isAvailible;
+    private Boolean isAvailable;
+
+    private Integer alertQuantity;
+
+    private String unitOfMeasure;
+
 
     @ManyToOne
     private Category category;
+
+    @ManyToOne
+    private Supplier supplier;
+
+    @OneToMany(mappedBy = "product")
+    private List<Inventory> inventories;
 }
